@@ -4,7 +4,7 @@
 %global debug_package %{nil}
 
 Name:           lazygit
-Version:        0.66.3
+Version:        0.67.0
 Release:        1%{?dist}
 Summary:        Simple terminal UI for git commands
 
@@ -35,6 +35,8 @@ install -Dpm 0755 %{name} %{buildroot}%{_bindir}/%{name}
 %{_bindir}/%{name}
 
 %changelog
+* Thu Dec 03 2026 Hypercube <hypercube@binarypie.dev> - 0.67.0-1
+- Update to 0.67.0
 * Sun Nov 08 2026 Hypercube <hypercube@binarypie.dev> - 0.66.3-1
 - Update to 0.66.3
 * Sat Oct 17 2026 Hypercube <hypercube@binarypie.dev> - 0.66.2-1
