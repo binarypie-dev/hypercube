@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           starship
-Version:        1.27.0
+Version:        1.28.0
 Release:        1%{?dist}
 Summary:        Minimal, blazing-fast, and infinitely customizable prompt for any shell
 
@@ -54,6 +54,8 @@ rm -f %{buildroot}%{_prefix}/.crates2.json
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Mon Dec 07 2026 Hypercube <hypercube@binarypie.dev> - 1.28.0-1
+- Update to 1.28.0
 * Sun Oct 18 2026 Hypercube <hypercube@binarypie.dev> - 1.27.0-1
 - Update to 1.27.0
 * Mon Jun 29 2026 Hypercube <hypercube@binarypie.dev> - 1.26.0-1
