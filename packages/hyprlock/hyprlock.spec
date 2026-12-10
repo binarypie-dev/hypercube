@@ -1,7 +1,7 @@
 %global sdbus_version 2.1.0
 
 Name:           hyprlock
-Version:        0.9.7
+Version:        0.9.8
 Release:        1%{?dist}
 Summary:        Hyprland's GPU-accelerated screen locking utility
 
@@ -68,6 +68,8 @@ rm %{buildroot}%{_datadir}/hypr/%{name}.conf
 %config(noreplace) %{_sysconfdir}/pam.d/%{name}
 
 %changelog
+* Thu Dec 10 2026 Hypercube <hypercube@binarypie.dev> - 0.9.8-1
+- Update to 0.9.8
 * Wed Nov 04 2026 Hypercube <hypercube@binarypie.dev> - 0.9.7-1
 - Update to 0.9.7
 - Rebuild against hyprgraphics 0.6.0 (SONAME 4 -> 5)
