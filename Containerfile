@@ -1,5 +1,6 @@
 # Hypercube Container Build
-# Built from ublue-os/base-nvidia (base-main + NVIDIA open kernel modules)
+# Built from ublue-os/base-main. The kernel, kmods and NVIDIA driver are
+# installed from uBlue's akmods images (build_files/base/00-kernel-akmods.sh)
 # Single unified image for all hardware configurations
 
 # ============================================
@@ -22,7 +23,7 @@ COPY build_files /build_files
 # ============================================
 # Stage 2: Main Build
 # ============================================
-FROM ghcr.io/ublue-os/base-nvidia:${FEDORA_VERSION}
+FROM ghcr.io/ublue-os/base-main:${FEDORA_VERSION}
 
 # Re-declare ARGs after FROM (they don't persist across stages)
 ARG IMAGE_NAME

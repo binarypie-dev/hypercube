@@ -29,7 +29,7 @@ build ghcr="0" nocache="0":
 
     echo "========================================"
     echo "Building: ${IMAGE_FULL}"
-    echo "Base:     ghcr.io/ublue-os/base-nvidia:{{ fedora_version }}"
+    echo "Base:     ghcr.io/ublue-os/base-main:{{ fedora_version }}"
     echo "========================================"
 
     BUILD_ARGS=()
