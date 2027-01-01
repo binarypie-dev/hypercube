@@ -4,7 +4,7 @@
 %global debug_package %{nil}
 
 Name:           lazygit
-Version:        0.66.3
+Version:        0.69.0
 Release:        1%{?dist}
 Summary:        Simple terminal UI for git commands
 
@@ -24,6 +24,8 @@ and more. It's designed to make git less painful.
 %autosetup -n %{name}-%{version}
 
 %build
+# go.mod can require a newer Go than Fedora ships; let go fetch that toolchain
+export GOTOOLCHAIN=auto
 go build -ldflags "-X main.version=%{version}" -o %{name}
 
 %install
@@ -35,6 +37,9 @@ install -Dpm 0755 %{name} %{buildroot}%{_bindir}/%{name}
 %{_bindir}/%{name}
 
 %changelog
+* Sat Dec 26 2026 Hypercube <hypercube@binarypie.dev> - 0.69.0-1
+- Update to 0.69.0
+- Allow Go to download the toolchain required by go.mod (1.27)
 * Sun Nov 08 2026 Hypercube <hypercube@binarypie.dev> - 0.66.3-1
 - Update to 0.66.3
 * Sat Oct 17 2026 Hypercube <hypercube@binarypie.dev> - 0.66.2-1
