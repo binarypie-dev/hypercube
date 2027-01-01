@@ -26,7 +26,7 @@
 
 </details>
 
-Hypercube is an opinionated, ready-to-use development environment built on [Universal Blue's base-main](https://github.com/ublue-os/main) image with Fedora 44. It provides a complete niri-based workflow with consistent vim keybindings across all tools and Tokyo Night theming throughout.
+Hypercube is an opinionated, ready-to-use development environment built on [BlueBuild's fedora-base](https://github.com/blue-build/base-images) image with Fedora 45, with kernel and NVIDIA drivers from [Universal Blue](https://github.com/ublue-os/akmods). It provides a complete niri-based workflow with consistent vim keybindings across all tools and Tokyo Night theming throughout.
 
 ## Features
 
@@ -138,7 +138,7 @@ Backups are saved to `~/.config/hypercube-backup-<timestamp>/`.
 
 ### Packages
 
-Built on ublue-os/base-main, Hypercube includes:
+Built on blue-build/base-images/fedora-base, Hypercube includes:
 
 | Category | Packages |
 |----------|----------|

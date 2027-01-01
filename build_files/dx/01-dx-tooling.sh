@@ -9,7 +9,7 @@ echo "Installing DX tooling..."
 ### Distrobox - Container-based dev environments
 dnf5 -y install distrobox
 
-### Container tools (Podman is in base-main, add full stack)
+### Container tools (Podman is in the base image, add full stack)
 dnf5 -y install \
     podman \
     podman-compose \

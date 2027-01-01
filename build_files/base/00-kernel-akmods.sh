@@ -7,9 +7,11 @@
 # pair of uBlue images:
 #   akmods-nvidia-open:<flavor>-<fedora>           kernel RPMs, kmod-nvidia, driver
 #   akmods:<flavor>-<fedora>-<that exact kernel>   xone, openrazer, v4l2loopback
-# The kernel shipped in the base image is replaced. uBlue no longer updates
-# base-main, and letting dnf pick a newer kernel to satisfy a kmod is what
-# used to swap the prebuilt NVIDIA module for an empty akmod stub.
+# Bazzite, Bluefin and Aurora do the same. The kernel shipped in the base image
+# is always replaced, even at the same version: the base's is signed with
+# BlueBuild's key, uBlue's with the key Hypercube users have enrolled for
+# Secure Boot. Letting dnf pick a newer kernel to satisfy a kmod is what used to
+# swap the prebuilt NVIDIA module for an empty akmod stub.
 
 set -eoux pipefail
 
@@ -40,7 +42,7 @@ echo "Using kernel: ${KERNEL_VERSION}"
 fetch_akmods "akmods:${AKMODS_FLAVOR}-${FEDORA_VERSION}-${KERNEL_VERSION}" "${AKMODS_DIR}"
 
 ### Base packages ###
-# The base image is frozen but Fedora's repos aren't. Installing on top of old
+# The base image can lag behind Fedora's repos. Installing on top of old
 # packages breaks as they drift apart: 32-bit Mesa conflicts with an older
 # 64-bit one, and the zstd CLI that dracut runs refuses a newer libzstd. Bring
 # everything up to date first, which also picks up security fixes. The kernel
@@ -49,19 +51,20 @@ dnf5 -y upgrade --refresh --exclude='kernel*'
 
 ### Kernel ###
 OLD_KERNEL="$(rpm -q kernel-core --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')"
-if [[ "${OLD_KERNEL}" != "${KERNEL_VERSION}" ]]; then
-  for pkg in kernel kernel-core kernel-modules kernel-modules-core kernel-modules-extra; do
+for pkg in kernel kernel-core kernel-modules kernel-modules-core kernel-modules-extra; do
+  if rpm -q "${pkg}" &>/dev/null; then
     rpm --erase --nodeps "${pkg}"
-  done
-  # Generated files (initramfs, depmod output) aren't owned by the packages,
-  # and bootc allows only one kernel directory
-  rm -rf "/usr/lib/modules/${OLD_KERNEL}"
-  dnf5 -y install "${NVIDIA_DIR}"/kernel-rpms/kernel-{"${KERNEL_VERSION}","core-${KERNEL_VERSION}","modules-${KERNEL_VERSION}","modules-core-${KERNEL_VERSION}","modules-extra-${KERNEL_VERSION}"}.rpm
-fi
+  fi
+done
+# Generated files (initramfs, depmod output) aren't owned by the packages, and
+# bootc allows only one kernel directory
+rm -rf "/usr/lib/modules/${OLD_KERNEL}"
+dnf5 -y install "${NVIDIA_DIR}"/kernel-rpms/kernel-{"${KERNEL_VERSION}","core-${KERNEL_VERSION}","modules-${KERNEL_VERSION}","modules-core-${KERNEL_VERSION}","modules-extra-${KERNEL_VERSION}"}.rpm
 # Nothing installed later may replace the kernel the modules were built for
 dnf5 versionlock add kernel kernel-core kernel-modules kernel-modules-core kernel-modules-extra
 
-# Enable ublue-os akmods COPR
+# uBlue's akmods COPR (common kmod dependencies) and Secure Boot signing key
+dnf5 -y install "${AKMODS_DIR}"/rpms/ublue-os/ublue-os-akmods-addons-*.rpm
 sed -i 's@enabled=0@enabled=1@g' /etc/yum.repos.d/_copr_ublue-os-akmods.repo
 
 # Install hardware support kmods (xone, openrazer, framework-laptop,

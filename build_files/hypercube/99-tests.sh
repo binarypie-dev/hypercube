@@ -119,6 +119,17 @@ if [[ ! -s "/usr/lib/modules/${kernels[0]}/initramfs.img" ]]; then
 fi
 echo "  OK: NVIDIA ${NVIDIA_MODULE_VERSION} module present for kernel ${kernels[0]}"
 
+### Updates are staged, never applied with a surprise reboot
+if systemctl is-enabled bootc-fetch-apply-updates.timer &>/dev/null; then
+  echo "ERROR: bootc-fetch-apply-updates.timer is enabled; it reboots without asking!"
+  exit 1
+fi
+if ! grep -q 'config-reset' <<<"$(ujust --list)"; then
+  echo "ERROR: ujust doesn't load Hypercube's recipes (missing import, or justfile overwritten?)"
+  exit 1
+fi
+echo "  OK: staged updates, ujust loads"
+
 ### Polkit agent must start with the graphical session, or nothing can ask
 ### for the admin password
 if ! systemctl --global is-enabled hypercube-polkit-agent.service &>/dev/null; then
