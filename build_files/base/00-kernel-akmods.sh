@@ -112,6 +112,11 @@ cat >/usr/lib/bootc/kargs.d/00-nvidia.toml <<'EOF'
 kargs = ["rd.driver.blacklist=nouveau", "modprobe.blacklist=nouveau", "nvidia-drm.modeset=1", "initcall_blacklist=simpledrm_platform_driver_init"]
 EOF
 
+# systemd-gpt-auto-generator wants to automount the EFI partition at /efi, which
+# doesn't exist on an ostree root, so the unit fails on every boot. Nothing here
+# uses it; bootupd mounts the partition itself when it updates the bootloader.
+systemctl mask efi.automount
+
 # Cleanup
 rm -rf "${AKMODS_DIR}" "${NVIDIA_DIR}"
 
