@@ -100,6 +100,25 @@ if ! niri validate -c /etc/niri/config.kdl; then
 fi
 echo "  OK: niri config is valid"
 
+### One kernel, with an NVIDIA module built for it that matches the driver.
+### kmod-nvidia being installed proves nothing: it can be an empty akmod stub.
+mapfile -t kernels < <(find /usr/lib/modules -mindepth 1 -maxdepth 1 -type d -printf '%f\n')
+if [[ "${#kernels[@]}" -ne 1 ]]; then
+  echo "ERROR: expected exactly one kernel in /usr/lib/modules, found: ${kernels[*]}"
+  exit 1
+fi
+NVIDIA_MODULE_VERSION="$(modinfo -k "${kernels[0]}" -F version nvidia || true)"
+NVIDIA_DRIVER_VERSION="$(rpm -q --queryformat '%{VERSION}' nvidia-driver)"
+if [[ -z "$NVIDIA_MODULE_VERSION" || "$NVIDIA_MODULE_VERSION" != "$NVIDIA_DRIVER_VERSION" ]]; then
+  echo "ERROR: no matching NVIDIA module for kernel ${kernels[0]} (module: '${NVIDIA_MODULE_VERSION}', driver: '${NVIDIA_DRIVER_VERSION}')"
+  exit 1
+fi
+if [[ ! -s "/usr/lib/modules/${kernels[0]}/initramfs.img" ]]; then
+  echo "ERROR: no initramfs for kernel ${kernels[0]}"
+  exit 1
+fi
+echo "  OK: NVIDIA ${NVIDIA_MODULE_VERSION} module present for kernel ${kernels[0]}"
+
 ### Polkit agent must start with the graphical session, or nothing can ask
 ### for the admin password
 if ! systemctl --global is-enabled hypercube-polkit-agent.service &>/dev/null; then

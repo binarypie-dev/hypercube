@@ -6,7 +6,7 @@ set -ouex pipefail
 
 echo "Regenerating initramfs..."
 
-QUALIFIED_KERNEL="$(rpm -qa | grep -P 'kernel-(\d+\.\d+\.\d+)' | sed -E 's/kernel-//')"
+QUALIFIED_KERNEL="$(rpm -q kernel-core --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')"
 echo "Kernel version: ${QUALIFIED_KERNEL}"
 
 export DRACUT_NO_XATTR=1

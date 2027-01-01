@@ -41,11 +41,10 @@ VM_CPUS="${VM_CPUS:-4}"
 SSH_PORT="${SSH_PORT:-2222}"
 BOOT_TIMEOUT="${BOOT_TIMEOUT:-600}"
 # Units that fail because of the VM, not the image:
-# - nvidia-persistenced, ublue-nvctk-cdi: there's no NVIDIA GPU in the VM.
 # - mcelog: the VM gets the host CPU (-cpu host), and mcelog refuses AMD
 #   family 0x19+ (Zen 3/4) CPUs, which some runners have.
-# The live ISO disables ublue-nvctk-cdi and mcelog for the same reasons.
-ALLOWED_FAILED_UNITS="${ALLOWED_FAILED_UNITS:-nvidia-persistenced.service ublue-nvctk-cdi.service mcelog.service}"
+# NVIDIA services aren't listed: they must skip, not fail, without a GPU.
+ALLOWED_FAILED_UNITS="${ALLOWED_FAILED_UNITS:-mcelog.service}"
 # User units in the test session that fail because of the VM / image layout,
 # not the desktop:
 # - grub-boot-success: Fedora's "mark boot successful" timer writes to
