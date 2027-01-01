@@ -4,7 +4,7 @@
 %global debug_package %{nil}
 
 Name:           lazyjournal
-Version:        0.8.7
+Version:        0.8.9
 Release:        1%{?dist}
 Summary:        TUI for viewing systemd journal and container logs
 
@@ -38,6 +38,8 @@ install -Dpm 0755 %{name} %{buildroot}%{_bindir}/%{name}
 %{_bindir}/%{name}
 
 %changelog
+* Wed Dec 16 2026 Hypercube <hypercube@binarypie.dev> - 0.8.9-1
+- Update to 0.8.9
 * Fri Nov 06 2026 Hypercube <hypercube@binarypie.dev> - 0.8.7-1
 - Update to 0.8.7
 * Tue Mar 17 2026 Hypercube <hypercube@binarypie.dev> - 0.8.6-1
