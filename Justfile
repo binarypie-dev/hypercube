@@ -4,7 +4,7 @@
 # Configuration
 export repo_organization := env("REPO_ORGANIZATION", "binarypie-dev")
 export image_name := env("IMAGE_NAME", "hypercube")
-export fedora_version := env("FEDORA_VERSION", "44")
+export fedora_version := env("FEDORA_VERSION", "45")
 export akmods_flavor := env("AKMODS_FLAVOR", "main")
 
 # Runtime detection
@@ -29,7 +29,7 @@ build ghcr="0" nocache="0":
 
     echo "========================================"
     echo "Building: ${IMAGE_FULL}"
-    echo "Base:     ghcr.io/ublue-os/base-nvidia:{{ fedora_version }}"
+    echo "Base:     ghcr.io/blue-build/base-images/fedora-base:{{ fedora_version }}"
     echo "========================================"
 
     BUILD_ARGS=()

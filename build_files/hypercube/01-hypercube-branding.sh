@@ -20,13 +20,13 @@ cat > /usr/share/hypercube/image-info.json << EOF
   "image-vendor": "${IMAGE_VENDOR}",
   "image-ref": "ostree-image-signed:docker://ghcr.io/${IMAGE_VENDOR}/${IMAGE_NAME}",
   "image-tag": "${IMAGE_TAG:-latest}",
-  "base-image-name": "base-main",
+  "base-image-name": "fedora-base",
   "fedora-version": "${FEDORA_VERSION}"
 }
 EOF
 
 # Modify /usr/lib/os-release for Hypercube branding
-# No longer inheriting from Bluefin - built from base-main
+# No longer inheriting from Bluefin - built from fedora-base
 if [ -f /usr/lib/os-release ]; then
     # Set NAME to Hypercube
     sed -i "s/^NAME=.*/NAME=\"Hypercube\"/" /usr/lib/os-release

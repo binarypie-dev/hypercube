@@ -4,7 +4,7 @@ This file provides guidance to coding agents when working with code in this repo
 
 ## Project Overview
 
-Hypercube is a container-based Linux distribution built on Fedora Atomic (via Universal Blue's `base-nvidia:44`). It's a keyboard-first niri desktop with vim keybindings, Tokyo Night theming, and developer tooling. The image is built as an OCI container and deployed via bootc.
+Hypercube is a container-based Linux distribution built on Fedora Atomic (via BlueBuild's `fedora-base:45`, with the kernel and NVIDIA driver from Universal Blue's akmods images). It's a keyboard-first niri desktop with vim keybindings, Tokyo Night theming, and developer tooling. The image is built as an OCI container and deployed via bootc.
 
 ## Build Commands
 
@@ -74,7 +74,7 @@ just run-iso <file>      # Test ISO in QEMU VM
 The `Containerfile` defines a multi-stage build:
 
 1. **Stage `ctx`**: Aggregates `system_files/` and `build_files/` into `/ctx`
-2. **Main stage**: Builds from `ghcr.io/ublue-os/base-nvidia:44`, mounts `dot_files/` at `/dot_files`, runs `build.sh`
+2. **Main stage**: Builds from `ghcr.io/blue-build/base-images/fedora-base:45`, mounts `dot_files/` at `/dot_files`, runs `build.sh`
 
 `build_files/shared/build.sh` orchestrates the build:
 
