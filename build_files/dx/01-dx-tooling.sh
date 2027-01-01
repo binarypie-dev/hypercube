@@ -45,7 +45,14 @@ dnf5 -y install \
 dnf5 -y install ShellCheck
 
 ### Container signing
-dnf5 -y install cosign
+# Not in Fedora's repos; uBlue's base images shipped Sigstore's own RPM
+COSIGN_VERSION="3.1.7"
+COSIGN_SHA256="8165d643c96301b28e9afc93ef1d4f5c700dfae2ff82b397c913c9ce64a5f801"
+curl -fsSL --retry 3 -o /tmp/cosign.rpm \
+    "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-${COSIGN_VERSION}-1.x86_64.rpm"
+echo "${COSIGN_SHA256}  /tmp/cosign.rpm" | sha256sum --check
+dnf5 -y install --no-gpgchecks /tmp/cosign.rpm
+rm -f /tmp/cosign.rpm
 
 ### TUI Developer Tools - From Hypercube COPR
 dnf5 -y install \
