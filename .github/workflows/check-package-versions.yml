@@ -338,6 +338,15 @@ jobs:
           author: "Claude <claude@anthropic.com>"
           committer: "Claude <claude@anthropic.com>"
 
+      # Also runs when the PR already existed, to retry any close that failed.
+      # A failure here must not skip the spec analysis below, which runs only once.
+      - name: Close superseded PRs
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.info.outputs.branch }}
+        run: ./scripts/packages/close-superseded-prs.sh "$BRANCH"
+
       - name: Fetch upstream build files
         if: steps.existing-pr.outputs.exists != 'true' && steps.create-pr.outputs.pull-request-number
         id: upstream
